@@ -1,7 +1,11 @@
 
 import React from 'react';
 
-const Footer: React.FC = () => {
+interface FooterProps {
+  onAdminClick: () => void;
+}
+
+const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
   return (
     <footer className="bg-gray-900 pt-20 pb-10">
       <div className="container mx-auto px-4">
@@ -37,7 +41,7 @@ const Footer: React.FC = () => {
               <li><a href="#" className="hover:text-indigo-400 transition-colors">Visi & Misi</a></li>
               <li><a href="#" className="hover:text-indigo-400 transition-colors">Program Akademik</a></li>
               <li><a href="#" className="hover:text-indigo-400 transition-colors">Pendaftaran Online</a></li>
-              <li><a href="#" className="hover:text-indigo-400 transition-colors">Kalender Pendidikan</a></li>
+              <li><button onClick={onAdminClick} className="hover:text-indigo-400 transition-colors text-left w-full">Admin Login</button></li>
             </ul>
           </div>
 
